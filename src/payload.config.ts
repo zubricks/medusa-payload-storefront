@@ -6,7 +6,11 @@ import { buildConfig } from 'payload'
 import { Users } from './collections/Users'
 import { Media } from './collections/Media'
 import { Products } from './collections/Products'
+import { Pages } from './collections/Pages'
 import { fileURLToPath } from 'url'
+import { Content } from './blocks/Content'
+import { Hero } from './blocks/Hero'
+
 
 const filename = fileURLToPath(import.meta.url)
 const dirname = path.dirname(filename)
@@ -19,7 +23,8 @@ export default buildConfig({
     user: Users.slug,
   },
   editor: lexicalEditor(),
-  collections: [Users, Media, Products],
+  blocks: [Hero, Content],
+  collections: [Users, Media, Products, Pages],
 
   secret: process.env.PAYLOAD_SECRET || "",
   db: postgresAdapter({
